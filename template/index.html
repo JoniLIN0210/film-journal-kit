@@ -57,6 +57,8 @@
     </div>
   </section>
 
+  <section class="ph" id="room" aria-label="海报馆"></section>
+
   <section class="t-white" id="taste">
     <div class="wrap">
       <div class="head reveal"><div class="idx mono">02 — Taste</div><h2>口味<i>of <span data-me></span></i></h2><p>类型、产地、年代，与反复出现的名字。一部影片可同时计入多个类型和国家/地区。</p></div>
@@ -295,6 +297,8 @@ initShare(() => ({
   wall: () => { const w = dated.slice(0, 144); return [w, `看过的 ${M.length} 部`, `${years[0][0]} — ${years[years.length - 1][0]}${w.length < M.length ? `　·　这里是最近的 ${w.length} 部` : ''}`]; },
 });
 initReveal();
+if (PROFILE.posters) initPosterRoom($('#room')); else $('#room').hidden = true;
+initRewind();
 </script>
 </body>
 </html>

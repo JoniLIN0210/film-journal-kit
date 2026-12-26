@@ -95,11 +95,13 @@
     </div>
   </section>
 
+  <section class="ph" id="room" aria-label="海报馆"></section>
+
   <section class="t-blue fin">
     <div class="wrap">
       <div class="mono reveal" style="margin-bottom:28px">Fin.</div>
       <div class="big reveal" id="fin"></div>
-      <p class="reveal" style="margin-top:48px"><button class="pill mono" data-share="cards" style="display:inline-block;padding:14px 30px !important;margin-right:12px;cursor:pointer">生成小红书卡片 ↗</button><a class="pill mono" style="text-decoration:none;display:inline-block;padding:14px 30px !important" href="index.html">← 回到观影志</a></p>
+      <p class="reveal" style="margin-top:48px"><button class="pill mono" data-share="cards" style="display:inline-block;padding:14px 30px !important;margin-right:12px;cursor:pointer">生成小红书卡片 ↗</button><a class="pill mono" style="text-decoration:none;display:inline-block;padding:14px 30px !important;margin-right:12px" href="posters.html" id="fin-room" hidden>海报馆 →</a><a class="pill mono" style="text-decoration:none;display:inline-block;padding:14px 30px !important" href="index.html">← 回到观影志</a></p>
     </div>
   </section>
 </main>
@@ -237,6 +239,9 @@ initShare(() => ({
 });
 }
 initReveal();
+if (PROFILE.posters && Y.length) initPosterRoom($('#room'), { year: String(YEAR) }); else $('#room').hidden = true;
+if (PROFILE.posters) { $('#fin-room').hidden = false; document.querySelectorAll('#fin-room, .bar a.room').forEach((a) => { a.href = 'posters.html#year=' + YEAR; }); }
+initRewind();
 </script>
 </body>
 </html>
